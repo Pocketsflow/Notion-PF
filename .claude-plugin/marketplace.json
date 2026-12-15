@@ -1,0 +1,27 @@
+{
+  "name": "pocketsflow-skills",
+  "description": "Claude Code skills for building and selling Notion templates with Pocketsflow.",
+  "owner": {
+    "name": "Berlified",
+    "email": "berlified@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "pocketsflow",
+      "source": "./",
+      "description": "From Notion template idea to Pocketsflow checkout: position, build, QA, list, and launch with explicit approval gates.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Berlified"
+      },
+      "license": "MIT",
+      "keywords": [
+        "notion",
+        "pocketsflow",
+        "notion-template",
+        "template-business",
+        "mcp"
+      ]
+    }
+  ]
+}

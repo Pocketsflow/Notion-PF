@@ -1,0 +1,24 @@
+{
+  "name": "pocketsflow",
+  "displayName": "Pocketsflow",
+  "version": "1.0.0",
+  "description": "Build, QA, and sell Notion templates end to end with Notion MCP and Pocketsflow MCP.",
+  "author": {
+    "name": "Berlified",
+    "email": "berlified@gmail.com",
+    "url": "https://github.com/berlified"
+  },
+  "homepage": "https://github.com/berlified/Notion---PF",
+  "repository": "https://github.com/berlified/Notion---PF",
+  "license": "MIT",
+  "keywords": [
+    "notion",
+    "notion-template",
+    "pocketsflow",
+    "template-business",
+    "mcp",
+    "claude-code",
+    "skill",
+    "digital-products"
+  ]
+}

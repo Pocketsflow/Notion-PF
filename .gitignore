@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Local environment
+.env
+.env.*
+*.key
+*.pem
+
+# Node (if a future tooling layer is added)
+node_modules/
+*.log
+
+# User artifacts (do not commit real workspace data or links)
+/template-manifest.json
+/listing.md
+/qa-report.md
+/screenshots/
+
+# Editors
+.idea/
+.vscode/
