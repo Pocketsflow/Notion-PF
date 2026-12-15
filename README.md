@@ -1,3 +1,5 @@
+![Turn a Notion Template Into a Digital Product Business](header.png)
+
 # Notion Template Launchpad
 
 **From Notion template idea to live Pocketsflow checkout — in one Claude Code session.**
