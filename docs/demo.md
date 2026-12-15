@@ -106,7 +106,7 @@ This walkthrough shows the full pipeline for a freelance client management templ
 > - Home has 4 inline views; the first is non-empty.
 > - Progress calculates on 4 projects; days overdue calculates on 1 invoice.
 >
-> Build-side QA: **all build-side blockers pass, 12/14 polish.** Sales checks (#30–33) and launch checks (#34–35) are pending until the listing, screenshots, and draft product exist. Two polish items: the invoice table has two extra columns, and the Tasks database needs an inline empty-state callout. Neither blocks launch.
+> Build-side QA: **everything testable before handoff passes, 12/14 polish.** Duplicate-link, sales (#30–33), and launch (#34–35) checks are pending until the link, listing, screenshots, and draft product exist. Two polish items: the invoice table has two extra columns, and the Tasks database needs an inline empty-state callout. Neither blocks launch.
 >
 > **Your turn:** open the page, check the desktop and mobile look, then create the duplicate link:
 > 1. Open the root page.

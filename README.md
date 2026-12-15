@@ -62,10 +62,10 @@ Claude: Blueprint approved. Building the root page, then Clients → Projects �
 
         ... 18 minutes later ...
 
-        Build-side QA: all build-side blockers pass, 12/14 polish. Sales and
-        launch checks are pending until the listing and draft product exist.
-        Two small fixes are queued. Listing copy and a 5-shot storyboard are
-        in listing.md.
+        Build-side QA: everything testable before handoff passes, 12/14 polish.
+        Duplicate-link, sales, and launch checks are pending until the link,
+        listing, screenshots, and draft product exist. Two small fixes are
+        queued. Listing copy and a 5-shot storyboard are in listing.md.
 
         To make it sellable, open the page → Share → Publish → enable
         "Allow duplicate as template" → copy the link and paste it here.

@@ -61,7 +61,7 @@ Legend: **A** = automated (fetch/query/readback), **H** = human confirmation, **
 | 26 | The promise matches the product | Compare listing and template | No feature promised that is missing | H · B |
 | 27 | Mobile is usable | Open on a phone | First action visible; no broken wide table | H · B |
 | 28 | Visual system is coherent | Open desktop | One icon style, 3–5 colors, readable contrast | H · P |
-| 29 | The duplicate link offers "Duplicate" | Open in a private window | Button visible; duplicate creates a usable copy | H · B |
+| 29 | The duplicate link offers "Duplicate" | Open in a private window (after handoff) | Button visible; duplicate creates a usable copy | H · B |
 
 ---
 
