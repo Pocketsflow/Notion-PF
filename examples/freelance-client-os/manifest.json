@@ -1,7 +1,7 @@
 {
   "_note": "Illustrative example. IDs and URLs are placeholders; do not treat them as live.",
   "version": 1,
-  "status": "listed",
+  "status": "qa_passed",
   "updated_at": "2026-12-15T18:40:00.000Z",
   "template": {
     "name": "Freelance Client OS",
@@ -93,7 +93,7 @@
     ]
   },
   "qa": {
-    "phase": "build",
+    "phase": "prepublish",
     "passed": true,
     "blockers": 0,
     "blocker_ids": [],

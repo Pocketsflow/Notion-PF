@@ -1,7 +1,7 @@
 {
   "name": "pocketsflow",
   "displayName": "Pocketsflow",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build, QA, and sell Notion templates end to end with Notion MCP and Pocketsflow MCP.",
   "author": {
     "name": "Berlified",

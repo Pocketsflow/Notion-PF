@@ -80,7 +80,12 @@ Do this before the first write.
 
 Keep one `template-manifest.json` in the working directory. It is the resume point and the audit trail. It is gitignored; never put secrets or private customer data in it.
 
-**Status ladder:** `idea` → `positioned` → `built` → `qa_passed` → `listed` → `live`. Use `blocked` with a `blocked_reason` when waiting on a human gate. Advance a status only when the evidence exists; do not jump ahead because a tool call returned 200.
+**Status ladder:** `idea` → `positioned` → `built` → `listed` → `qa_passed` → `live`. Use `blocked` with a `blocked_reason` when waiting on a human gate. Advance a status only when the evidence exists; do not jump ahead because a tool call returned 200.
+
+- `built`: workspace exists and the structural checks pass; sales checks are pending.
+- `listed`: listing, screenshots, duplicate link, and a Pocketsflow **draft** product exist.
+- `qa_passed`: all 24 pre-publish blockers pass; checkout and thank-you checks are still pending.
+- `live`: published, checkout verified, thank-you delivery verified.
 
 **Required top-level fields:**
 
@@ -91,7 +96,7 @@ Keep one `template-manifest.json` in the working directory. It is the resume poi
   "updated_at": "ISO-8601",
   "template": { "name": "", "slug": "", "audience": "", "promise": "", "price": 0, "currency": "", "archetype": "" },
   "notion": { "root_page_id": "", "root_page_url": "", "duplicate_url": "", "databases": [] },
-  "qa": { "phase": "build", "passed": false, "blockers": 0, "blocker_ids": [], "polish_passed": 0, "polish_total": 14 },
+  "qa": { "phase": "prepublish", "passed": false, "blockers": 0, "blocker_ids": [], "polish_passed": 0, "polish_total": 14 },
   "listing": { "title": "", "subtitle": "", "description_file": "listing.md", "screenshots": [] },
   "pocketsflow": { "mode": "test", "product_id": "", "product_url": "", "checkout_url": "", "discount_code": "", "discount_expires": "", "published": false },
   "next": ""
@@ -102,7 +107,7 @@ Rules:
 
 - Update the manifest **before ending a phase**, not at the end of the session.
 - Record real IDs and URLs returned by the tools; never invent them.
-- `qa.passed` refers to build QA. `live` requires the launch checks (#34–35) too.
+- `qa.phase` is `build`, `prepublish`, or `launch`. `qa.passed` refers to pre-publish QA. `live` requires the two launch checks (#34–35) too.
 - On resume, read the manifest, then re-verify the root page and product still exist before changing anything.
 - If a write fails midway, record the partial state and the next safe step. Do not overwrite a good manifest with optimistic values.
 
@@ -169,7 +174,7 @@ Keep the user informed at each milestone in one short line. Do not narrate every
 
 ### Step 5 — QA
 
-Run `references/qa.md`. Fix what can be fixed; list what cannot. Write the result to the manifest and a short `qa-report.md`. Never call a template "ready to sell" while a build blocker fails. Checkout and thank-you checks (#34–35) stay pending until after the publish gate, then run Launch QA.
+Run the build-side checks in `references/qa.md` now: structure, data model, views, first-run, and safety; if the duplicate link already exists, verify it too. Fix what can be fixed; list what cannot. Sales checks #30–33 need the listing, screenshots, price, and draft product, so mark them pending. Write the result to the manifest and a short `qa-report.md`. If a build-side blocker fails, set status `blocked` with the failing check IDs; otherwise set `built`. Never call a template "ready to sell" while a pre-publish blocker fails.
 
 Be explicit about what only a human can verify: visual polish, mobile layout, and the duplicate-link experience. Ask the user to open the link and confirm those.
 
@@ -194,7 +199,7 @@ Give the user the Notion link and the exact duplicate-link steps:
 4. Copy the link.
 5. Paste it back here.
 
-Then offer: **"Want me to launch it on Pocketsflow now?"**
+After the link is verified, update QA #29 and the manifest. Do not set `qa_passed` until a draft product exists and sales checks #30–33 pass. Then offer: **"Want me to launch it on Pocketsflow now?"**
 
 ---
 
@@ -227,19 +232,31 @@ Ask **"Create this as a draft?"**
 
 Use `create_product` with `published: false`. Follow `references/pocketsflow-launch.md` for the exact field set.
 
-Then call `get_product` and confirm: name, price, `productType: "url"`, `url`, `published` is false. Record the product ID in the manifest.
+Then call `get_product` and confirm: name, price, `productType: "url"`, `url`, `published` is false. Record the product ID in the manifest and set status `listed`.
 
 ### Step L4 — Launch discount (optional)
 
 Create a code such as `LAUNCH20` (20%, 7 days). If the code exists, pick another and say so. Record the code and expiry.
 
-### Step L5 — Publish gate
+### Step L5 — Pre-publish QA
+
+Before the product can go live, re-check the build-side blockers and verify the sales blockers while it is still a draft:
+
+- #29 duplicate link: opens logged out and offers **Duplicate**.
+- #30 listing copy: every claim matches the build.
+- #31 screenshots: current, clear, and the right number.
+- #32 price, compare-at, and discount: numbers, currency, and expiry are correct.
+- #33 product is still a draft: `published: false` in `get_product`.
+
+If any fail, fix them before the gate. Update the manifest to `qa_passed` only when all 24 pre-publish blockers pass.
+
+### Step L6 — Publish gate
 
 Show the final summary and ask for an explicit **"publish"**. Only then call `update_product` with `published: true`.
 
 If the connection is live, repeat the warning: this makes the product purchasable.
 
-### Step L6 — Checkout and verification
+### Step L7 — Checkout and verification
 
 - Call `create_checkout_session` with `productId`.
 - Verify the returned URL with a fetch (HTTP 200) when web access is available. If not, ask the user to open it.
@@ -247,15 +264,15 @@ If the connection is live, repeat the warning: this makes the product purchasabl
 - If checkout fails with `409`, the product is still a draft. If it fails with `400` and no subdomain, stop and explain the fix.
 - Run Launch QA (#34–35): checkout price and thank-you delivery. If a real test purchase is needed, ask the user; do not buy on their behalf.
 
-### Step L7 — Launch assets (only on request)
+### Step L8 — Launch assets (only on request)
 
 - **Launch email:** check `list_subscribers` first. If there are subscribers, create a draft post with `create_post`; never `send_post` without confirmation. If there are none, write social copy instead.
 - **Tracked link:** `create_tracked_link` for the bio.
 - **Post-purchase:** suggest an upsell or bundle only if a second product exists.
 
-### Step L8 — Update the manifest and hand off
+### Step L9 — Update the manifest and hand off
 
-Record IDs and URLs and print the post-launch checklist from `references/pocketsflow-launch.md`. Set status to `listed` until the checkout and thank-you checks pass; only then set `live`.
+Record IDs and URLs and print the post-launch checklist from `references/pocketsflow-launch.md`. Keep status `qa_passed` after publishing until the checkout and thank-you checks pass; only then set `live`.
 
 ---
 

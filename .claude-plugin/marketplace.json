@@ -10,7 +10,7 @@
       "name": "pocketsflow",
       "source": "./",
       "description": "From Notion template idea to Pocketsflow checkout: position, build, QA, list, and launch with explicit approval gates.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Berlified"
       },

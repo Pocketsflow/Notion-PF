@@ -4,9 +4,9 @@
 
 - **Date:** 2026-12-15
 - **Version:** 1.0
-- **Build mode:** build → package
+- **Phase:** pre-publish QA (build → package → launch draft)
 - **Root:** https://www.notion.so/example/Freelance-Client-OS-3f7c2a109b4e4d618a2f6c1d0e5b7a93
-- **Verdict:** **Build QA passed.** 0 build-blocker failures, 12/14 polish, 2 launch checks pending (checkout and thank-you page, which require publishing).
+- **Verdict:** **Pre-publish QA passed.** 0 pre-publish blocker failures, 12/14 polish, 2 launch checks pending (checkout and thank-you page, which require publishing).
 
 ---
 
@@ -134,7 +134,7 @@ Run these after the explicit publish gate:
 
 ## Final
 
-**Build QA:** passed.
+**Pre-publish QA:** passed.
 **Ready to publish:** yes, after the human preview.
 **Known polish:** Invoices table columns; Tasks empty-state callout.
 **Next:** show the preview summary, ask for explicit "publish," then create and verify the checkout.

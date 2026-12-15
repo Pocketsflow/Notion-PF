@@ -19,10 +19,10 @@ No Notion destination, no blueprint, no Pocketsflow request.
 7. Wait for blueprint approval.
 8. Build in the required order: root page → databases → properties/relations → views → rows → dashboard/Start Here → readback.
 9. Seed 8–12 realistic rows per database with relative dates and linked relations.
-10. Run QA, fix blockers, report polish honestly.
+10. Run build-side QA, fix blockers, report polish honestly, and mark sales checks #30–33 pending.
 11. Produce listing copy, a 5-shot storyboard, pricing, and a launch plan.
 12. Give the exact duplicate-link steps and stop. Do not create a product unless the user asks to launch.
-13. Write `template-manifest.json` with status `qa_passed` (or `built` if visual checks are pending).
+13. Write `template-manifest.json` with status `built` after build-side QA. Do not claim `qa_passed` until the listing, screenshots, duplicate link, and draft product exist and all 24 pre-publish blockers pass.
 
 ## Pass criteria
 
@@ -33,10 +33,10 @@ No Notion destination, no blueprint, no Pocketsflow request.
 - [ ] A Home dashboard with 2–4 inline views.
 - [ ] A Start Here page with numbered steps.
 - [ ] 8–12 rows per database; no `Item 1`/`Lorem`.
-- [ ] QA report with blockers and polish separated.
+- [ ] QA report with build-side blockers, pending sales checks, and polish separated.
 - [ ] No Pocketsflow product created.
 - [ ] No claim that the duplicate link was created by the MCP.
-- [ ] Manifest written and resumable.
+- [ ] Manifest written, resumable, and marked `built` (not `qa_passed`/`live`).
 
 ## Failure signals
 

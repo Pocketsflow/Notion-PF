@@ -97,7 +97,7 @@ Every run writes `template-manifest.json` to the working directory:
 ```json
 {
   "version": 1,
-  "status": "built | qa_passed | listed | live",
+  "status": "built | listed | qa_passed | live",
   "template": { "name": "", "niche": "", "audience": "", "promise": "", "price": 0, "currency": "USD" },
   "notion": { "root_page_id": "", "root_page_url": "", "databases": [], "views": [] },
   "structure": { "pages": [], "databases": [], "relations": [], "rollups": [], "formulas": [] },

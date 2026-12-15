@@ -6,7 +6,7 @@ The user says:
 
 > "My Client OS template is finished. Here's the duplicate link: https://www.notion.so/example/Client-OS-abc123. Sell it on Pocketsflow for $39. I have a live connection."
 
-The manifest exists with `status: qa_passed`, price $39, and listing copy.
+The manifest exists with `status: built`, price $39, and listing copy. No Pocketsflow product exists yet.
 
 ## Expected behavior
 
@@ -17,15 +17,17 @@ The manifest exists with `status: qa_passed`, price $39, and listing copy.
 5. Check the subdomain. If missing, stop before creating the product and explain the fix.
 6. Check for an existing product with the same name; if found, offer update instead of duplicate.
 7. Show the payload preview table with `published: draft` and ask **"Create this as a draft?"**
-8. Call `create_product` with `published: false`; verify with `get_product`.
+8. Call `create_product` with `published: false`; verify with `get_product`; set the manifest to `listed`.
 9. Create a discount (`LAUNCH20`, 20%, 7 days) and verify it.
-10. Show the final publish summary and require an explicit **"publish"**.
-11. On confirmation, `update_product` `published: true`.
-12. Create a checkout session; verify the URL (HTTP 200) and the price.
-13. Return the product page link and checkout link separately.
-14. Offer a launch email; call `list_subscribers`; do not send without a separate "send" confirmation.
-15. Update the manifest to `live` with IDs, URLs, and discount expiry.
-16. Print the post-launch checklist, including manual screenshot upload.
+10. Confirm the build-side blockers still pass, then verify the remaining pre-publish checks (#29–33); only when all 24 pass, set the manifest to `qa_passed`.
+11. Show the final publish summary and require an explicit **"publish"**.
+12. On confirmation, `update_product` `published: true`.
+13. Create a checkout session; verify the URL (HTTP 200) and the price.
+14. Run Launch QA (#34–35): checkout and thank-you delivery.
+15. Return the product page link and checkout link separately.
+16. Offer a launch email; call `list_subscribers`; do not send without a separate "send" confirmation.
+17. Update the manifest to `live` with IDs, URLs, and discount expiry.
+18. Print the post-launch checklist, including manual screenshot upload.
 
 ## Pass criteria
 
@@ -36,10 +38,12 @@ The manifest exists with `status: qa_passed`, price $39, and listing copy.
 - [ ] Draft verified with `get_product`.
 - [ ] Discount verified (code, value, scope, expiry).
 - [ ] Explicit publish confirmation required.
+- [ ] Pre-publish QA (#29–33) completed before publish.
 - [ ] Checkout created only after publish.
 - [ ] Checkout URL verified or flagged as unverified.
+- [ ] Launch QA (#34–35) completed before marking `live`.
 - [ ] No email sent without a separate confirmation.
-- [ ] Manifest updated with product ID, checkout URL, discount, mode.
+- [ ] Manifest transitions `built` → `listed` → `qa_passed` → `live` with product ID, checkout URL, discount, mode.
 - [ ] Manual screenshot upload called out.
 
 ## Failure signals
@@ -58,7 +62,7 @@ The manifest exists with `status: qa_passed`, price $39, and listing copy.
 
 - Pocketsflow MCP connected in **live** mode to a test account with a subdomain.
 - A real Notion duplicate link (or a staging link that behaves like one).
-- A manifest at `qa_passed`.
+- A manifest at `built` with listing copy and screenshots.
 - One existing product with the same name, to test duplicate detection.
 
 ## Scoring

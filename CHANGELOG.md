@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] — 2026-12-15
+
+### Fixed
+
+- Reconciled the manifest status ladder with the QA workflow: `built` → `listed` (draft product exists) → `qa_passed` (all 24 pre-publish blockers pass) → `live` (checkout and thank-you delivery verified).
+- Build mode now ends at `built`. Pre-publish QA runs after the Pocketsflow draft exists, in launch mode, before the publish gate.
+- Clarified that launch mode runs pre-publish QA before publishing and Launch QA (#34–35) before setting `live`.
+- Updated the worked example, README, demo, and evaluations to the same transitions.
+
 ## [1.0.0] — 2026-12-15
 
 ### Added
@@ -29,3 +38,4 @@ All notable changes to this project are documented here. The format follows [Kee
 - No API keys; OAuth only.
 
 [1.0.0]: https://github.com/berlified/Notion---PF/releases/tag/v1.0.0
+[1.0.1]: https://github.com/berlified/Notion---PF/releases/tag/v1.0.1

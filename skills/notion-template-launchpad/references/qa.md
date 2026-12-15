@@ -2,7 +2,7 @@
 
 A template is not ready because it exists. It is ready when a stranger can duplicate it, understand it, and get value without asking a question.
 
-Run this after every build and during every audit. Record results in the manifest. **All build blockers must pass before launch;** checkout and thank-you checks are verified in Launch QA after publish. Polish items can ship with a note.
+Run this after every build and during every audit. Record results in the manifest. Some checks need a listing, screenshots, or a draft product; mark those **pending** until the artifact exists. **All 24 pre-publish blockers must pass before launch;** checkout and thank-you checks are verified in Launch QA after publish. Polish items can ship with a note.
 
 Legend: **A** = automated (fetch/query/readback), **H** = human confirmation, **B** = blocker, **P** = polish.
 
@@ -92,11 +92,11 @@ Legend: **A** = automated (fetch/query/readback), **H** = human confirmation, **
 
 ## Scoring
 
-- **Build blockers:** 24 of the 26 blockers can be verified before publish. All 24 must pass to call the build ready.
+- **Pre-publish blockers:** 24 of the 26 blockers can be verified before publish. All 24 must pass before the publish gate.
 - **Launch blockers:** #34 (checkout price) and #35 (thank-you delivery) can only be verified after publishing. Mark them **pending** before the gate, then verify them in Launch QA. All 26 must pass before the product is considered live.
 - **Polish:** count passes out of 14. 12+ is strong; 10–11 is shippable; below 10 needs another design pass.
 - **Human sign-off:** checks 6, 26, 27, 28, 29, 30, 31, 36 require a human. If the user cannot inspect, mark them **unverified**, not passed.
-- **Overall status:** `qa_passed` when all 24 build blockers pass and every human check is confirmed or explicitly waived with a written reason. `live` only when the 2 launch blockers also pass after publish.
+- **Overall status:** `qa_passed` when all 24 pre-publish blockers pass and every human check is confirmed or explicitly waived with a written reason. `live` only when the 2 launch blockers also pass after publish.
 
 ---
 

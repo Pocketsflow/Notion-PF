@@ -62,9 +62,10 @@ Claude: Blueprint approved. Building the root page, then Clients → Projects �
 
         ... 18 minutes later ...
 
-        Build QA: 24/24 build blockers pass, 12/14 polish; checkout and
-        thank-you checks are pending until publish. Two small fixes queued.
-        Listing copy and a 5-shot storyboard are in listing.md.
+        Build-side QA: all build-side blockers pass, 12/14 polish. Sales and
+        launch checks are pending until the listing and draft product exist.
+        Two small fixes are queued. Listing copy and a 5-shot storyboard are
+        in listing.md.
 
         To make it sellable, open the page → Share → Publish → enable
         "Allow duplicate as template" → copy the link and paste it here.
@@ -208,21 +209,22 @@ Idea
   → Position (audience, promise, price, name)
     → Blueprint (pages, databases, relations, views, data)
       → Build (Notion MCP, verified)
-        → QA (blockers vs. polish)
+        → QA (build-side blockers vs. polish)
           → Package (listing, screenshots, launch plan)
             → Draft product (Pocketsflow, published: false)
-              → Publish gate (explicit human "publish")
-                → Checkout + launch assets
+              → Pre-publish QA (all 24 blockers)
+                → Publish gate (explicit human "publish")
+                  → Checkout + launch assets
 ```
 
 The **manifest** is the backbone. It records the root page, databases, views, QA results, listing fields, product ID, checkout URL, and discount — so you can close the laptop and resume in a new session.
 
 ```json
 {
-  "status": "listed",
+  "status": "qa_passed",
   "template": { "name": "Freelance Client OS", "price": 39 },
   "notion": { "root_page_url": "..." },
-  "qa": { "phase": "build", "passed": true, "blockers": 0 },
+  "qa": { "phase": "prepublish", "passed": true, "blockers": 0 },
   "pocketsflow": { "product_id": "...", "published": false }
 }
 ```
