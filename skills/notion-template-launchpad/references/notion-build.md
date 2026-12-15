@@ -248,7 +248,7 @@ For Home, inline only 2–4 views. More than that is a dashboard, not a decision
 3. Apply grouping for boards.
 4. Apply filters and sorts.
 5. Hide properties that do not belong.
-6. Read the response's `warnings` array. A `no_match` or ignored-filter warning means the view was created with a safe fallback rather than what you asked for.
+6. If the response includes a `warnings` array, read it. A `no_match` or ignored-filter warning means the view was created with a safe fallback rather than what you asked for.
 7. Fetch the database and confirm the view exists with the right name.
 8. Ask the user to open it and confirm it is not empty or broken.
 

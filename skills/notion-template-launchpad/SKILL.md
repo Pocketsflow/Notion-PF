@@ -83,7 +83,7 @@ Keep one `template-manifest.json` in the working directory. It is the resume poi
 **Status ladder:** `idea` → `positioned` → `built` → `listed` → `qa_passed` → `live`. Use `blocked` with a `blocked_reason` when waiting on a human gate. Advance a status only when the evidence exists; do not jump ahead because a tool call returned 200.
 
 - `built`: workspace exists and the structural checks pass; sales checks are pending.
-- `listed`: listing, screenshots, duplicate link, and a Pocketsflow **draft** product exist.
+- `listed`: a Pocketsflow **draft** product exists and the listing is written; screenshots, the duplicate link, and sales QA may still be pending.
 - `qa_passed`: all 24 pre-publish blockers pass; checkout and thank-you checks are still pending.
 - `live`: published, checkout verified, thank-you delivery verified.
 
